@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERUTD M THALIF · Galeri Proyek</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0c15;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header dengan logo foto 3D bergerak */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1.8rem;
+        }
+
+        .logo-3d {
+            width: 100px;
+            height: 100px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.8), 0 0 0 3px rgba(100, 150, 255, 0.4) inset;
+            animation: float3d 6s infinite ease-in-out;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-3d img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .logo-3d:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Overlay untuk efek upload */
+        .logo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        .logo-3d:hover .logo-overlay {
+            opacity: 1;
+        }
+
+        .logo-overlay i {
+            color: white;
+            font-size: 1.8rem;
+            background: rgba(61, 110, 255, 0.8);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        /* Input file disembunyikan */
+        #logoUpload {
+            display: none;
+        }
+
+        @keyframes float3d {
+            0% { transform: perspective(1000px) rotateY(0deg) rotateX(2deg) translateY(0); }
+            25% { transform: perspective(1000px) rotateY(8deg) rotateX(5deg) translateY(-5px); }
+            50% { transform: perspective(1000px) rotateY(-3deg) rotateX(-2deg) translateY(3px); }
+            75% { transform: perspective(1000px) rotateY(10deg) rotateX(4deg) translateY(-4px); }
+            100% { transform: perspective(1000px) rotateY(0deg) rotateX(2deg) translateY(0); }
+        }
+
+        .owner-name {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, #ffffff, #8bb0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .owner-name span {
+            font-weight: 400;
+            font-size: 1.3rem;
+            color: #8f9fc7;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Baris proyek */
+        .projek-row {
+            margin-bottom: 3rem;
+        }
+
+        .row-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #dee9ff;
+            border-left: 6px solid #3d6eff;
+            padding-left: 1.2rem;
+            background: linear-gradient(90deg, rgba(61, 110, 255, 0.15) 0%, transparent 90%);
+        }
+
+        .row-label i {
+            color: #5f8aff;
+            font-size: 1.4rem;
+        }
+
+        /* Grid 5 kolom */
+        .projek-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+        }
+
+        /* Kartu proyek */
+        .projek-card {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.7);
+            aspect-ratio: 2 / 3;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+        }
+
+        .projek-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 30px 35px -10px #000000, 0 0 0 2px #5d86ff;
+        }
+
+        /* Gambar latar yang berbeda untuk setiap proyek */
+        .card-img {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            transition: transform 0.5s;
+        }
+
+        .projek-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        /* Overlay gelap agar teks terbaca */
+        .card-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            pointer-events: none;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #bdd4ff;
+            border: 1px solid #4f6390;
+            z-index: 2;
+        }
+
+        .card-footer {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid #334155;
+            z-index: 2;
+        }
+
+        .project-title {
+            font-weight: 600;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 130px;
+            color: #f0f4ff;
+        }
+
+        .project-title i {
+            margin-right: 6px;
+            color: #6991ff;
+        }
+
+        .external-link {
+            background: #25344f;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+            border: 1px solid #51668b;
+        }
+
+        .projek-card:hover .external-link {
+            background: #3d6eff;
+            border-color: #a3c0ff;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: 4rem;
+            border-top: 1px solid #1e2538;
+            padding: 2rem 0 1rem;
+            text-align: center;
+            color: #6f7ea3;
+            font-size: 0.95rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a2335;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid #3d6eff;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsif */
+        @media (max-width: 1000px) {
+            .projek-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        @media (max-width: 700px) {
+            .projek-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 500px) {
+            .projek-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .owner-name {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header dengan logo yang bisa diisi foto -->
+        <div class="top-bar">
+            <div class="logo-3d" id="logoContainer">
+                <!-- Gambar default (inisial E) -->
+                <img id="logoImage" src="profil.jpg" alt="Logo ERUTD">
+                <!-- Overlay untuk upload -->
+                <div class="logo-overlay">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <!-- Input file tersembunyi -->
+                <input type="file" id="logoUpload" accept="image/*">
+            </div>
+            <div class="owner-name">
+                ERUTD M THALIF
+                <span>⟡ galeri proyek · 30 karya orisinal</span>
+            </div>
+        </div>
+
+        <!-- 6 Baris proyek -->
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-star"></i> projek pertama · karya unggulan</div>
+            <div class="projek-grid" id="row1"></div>
+        </div>
+
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-code-branch"></i> projek kedua · eksperimental</div>
+            <div class="projek-grid" id="row2"></div>
+        </div>
+
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-paint-brush"></i> projek ketiga · branding & web</div>
+            <div class="projek-grid" id="row3"></div>
+        </div>
+
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-cube"></i> projek keempat · interaktif</div>
+            <div class="projek-grid" id="row4"></div>
+        </div>
+
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-mobile-screen"></i> projek kelima · mobile first</div>
+            <div class="projek-grid" id="row5"></div>
+        </div>
+
+        <div class="projek-row">
+            <div class="row-label"><i class="fas fa-brain"></i> projek keenam · kreatif lab</div>
+            <div class="projek-grid" id="row6"></div>
+        </div>
+
+        <div class="page-footer">
+            <i class="fas fa-crown" style="opacity: 0.6;"></i> 30 proyek orisinal oleh ERUTD M THALIF · klik gambar untuk membuka proyek
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Foto logo berhasil diperbarui! ✨</div>
+
+    <script>
+        (function() {
+            // Data 30 proyek dengan judul, URL, dan gambar latar yang berbeda
+            const projects = [
+                // ROW 1 (index 0-4)
+                { name: 'SKRIPSI', url: 'https://skripsi-eru.vercel.app/', badge: 'PROJ-01', img: 'logo.png' },
+                { name: 'SIKULEN', url: 'https://sikulen-coffee.vercel.app/', badge: 'PROJ-02', img: 'sikulen.jpg' },
+                { name: 'ABSEN KULIAH', url: 'https://absensi-kuliah.vercel.app/', badge: 'PROJ-03', img: 'absen.jpg' },
+                { name: 'TRANSLATE', url: 'https://buku-translate.vercel.app/', badge: 'PROJ-04', img: 'translate.jpg' },
+                { name: 'JUALAN SEPATU', url: 'https://jualan-sepatu.vercel.app/', badge: 'PROJ-05', img: 'sepatu.jpg' },
+                
+                // ROW 2 (index 5-9)
+                { name: 'EcoTrack', url: 'https://www.nationalgeographic.com', badge: 'PROJ-06', img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=600&fit=crop' },
+                { name: 'NeoStore', url: 'https://www.amazon.com', badge: 'PROJ-07', img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=600&fit=crop' },
+                { name: 'DocuLens', url: 'https://www.docuclens.com', badge: 'PROJ-08', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=600&fit=crop' },
+                { name: 'PixiLab', url: 'https://www.figma.com', badge: 'PROJ-09', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=600&fit=crop' },
+                { name: 'MediSync', url: 'https://www.webmd.com', badge: 'PROJ-10', img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=600&fit=crop' },
+                
+                // ROW 3 (index 10-14)
+                { name: 'CodeCollab', url: 'https://www.github.com', badge: 'PROJ-11', img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=600&fit=crop' },
+                { name: 'FitStream', url: 'https://www.peloton.com', badge: 'PROJ-12', img: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=600&fit=crop' },
+                { name: 'StockView', url: 'https://www.bloomberg.com', badge: 'PROJ-13', img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=600&fit=crop' },
+                { name: 'TravelTales', url: 'https://www.tripadvisor.com', badge: 'PROJ-14', img: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&h=600&fit=crop' },
+                { name: 'EventHorizon', url: 'https://www.eventbrite.com', badge: 'PROJ-15', img: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=400&h=600&fit=crop' },
+                
+                // ROW 4 (index 15-19)
+                { name: 'MindEase', url: 'https://www.headspace.com', badge: 'PROJ-16', img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=600&fit=crop' },
+                { name: 'DevPort', url: 'https://www.medium.com', badge: 'PROJ-17', img: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=600&fit=crop' },
+                { name: 'FoodieMap', url: 'https://www.yelp.com', badge: 'PROJ-18', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=600&fit=crop' },
+                { name: 'GameOn', url: 'https://www.twitch.tv', badge: 'PROJ-19', img: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=600&fit=crop' },
+                { name: 'MusicWave', url: 'https://www.soundcloud.com', badge: 'PROJ-20', img: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=600&fit=crop' },
+                
+                // ROW 5 (index 20-24)
+                { name: 'ChatSimple', url: 'https://www.whatsapp.com', badge: 'PROJ-21', img: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=400&h=600&fit=crop' },
+                { name: 'AutoParts', url: 'https://www.autozone.com', badge: 'PROJ-22', img: 'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=600&fit=crop' },
+                { name: 'GreenEnergy', url: 'https://www.tesla.com', badge: 'PROJ-23', img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=600&fit=crop' },
+                { name: 'StudyBuddy', url: 'https://www.khanacademy.org', badge: 'PROJ-24', img: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=600&fit=crop' },
+                { name: 'RealEstateVR', url: 'https://www.zillow.com', badge: 'PROJ-25', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=600&fit=crop' },
+                
+                // ROW 6 (index 25-29)
+                { name: 'NewsFlash', url: 'https://www.bbc.com', badge: 'PROJ-26', img: 'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400&h=600&fit=crop' },
+                { name: 'PetCare', url: 'https://www.petmd.com', badge: 'PROJ-27', img: 'https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&h=600&fit=crop' },
+                { name: 'FitnessClub', url: 'https://www.goldsgym.com', badge: 'PROJ-28', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=600&fit=crop' },
+                { name: 'PortfolioX', url: 'https://www.adobe.com', badge: 'PROJ-29', img: 'https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=400&h=600&fit=crop' },
+                { name: 'CloudDisk', url: 'https://www.dropbox.com', badge: 'PROJ-30', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=600&fit=crop' }
+            ];
+
+            const rowIds = ['row1', 'row2', 'row3', 'row4', 'row5', 'row6'];
+            const projectsPerRow = 5;
+
+            // Membuat kartu untuk setiap baris
+            rowIds.forEach((rowId, rowIndex) => {
+                const container = document.getElementById(rowId);
+                if (!container) return;
+
+                const start = rowIndex * projectsPerRow;
+                const rowProjects = projects.slice(start, start + projectsPerRow);
+
+                rowProjects.forEach((proj) => {
+                    // Membuat elemen anchor (bisa diklik)
+                    const card = document.createElement('a');
+                    card.href = proj.url;
+                    card.target = '_blank';
+                    card.rel = 'noopener noreferrer';
+                    card.className = 'projek-card';
+
+                    // Bagian gambar dengan latar belakang yang berbeda
+                    const imgDiv = document.createElement('div');
+                    imgDiv.className = 'card-img';
+                    imgDiv.style.backgroundImage = `url('${proj.img}')`;
+
+                    // Badge proyek
+                    const badge = document.createElement('span');
+                    badge.className = 'card-badge';
+                    badge.textContent = proj.badge;
+                    imgDiv.appendChild(badge);
+
+                    // Footer dengan judul dan ikon
+                    const footer = document.createElement('div');
+                    footer.className = 'card-footer';
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'project-title';
+                    titleSpan.innerHTML = `<i class="fas fa-play"></i> ${proj.name}`;
+
+                    const linkIcon = document.createElement('span');
+                    linkIcon.className = 'external-link';
+                    linkIcon.innerHTML = '<i class="fas fa-external-link-alt"></i>';
+
+                    footer.appendChild(titleSpan);
+                    footer.appendChild(linkIcon);
+
+                    card.appendChild(imgDiv);
+                    card.appendChild(footer);
+
+                    container.appendChild(card);
+                });
+            });
+
+            // Fitur upload foto untuk logo
+            const logoContainer = document.getElementById('logoContainer');
+            const logoUpload = document.getElementById('logoUpload');
+            const logoImage = document.getElementById('logoImage');
+            const toast = document.getElementById('toast');
+
+            function showToast(message) {
+                toast.textContent = message || 'Foto logo berhasil diperbarui! ✨';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // Klik container akan memicu input file
+            logoContainer.addEventListener('click', function() {
+                logoUpload.click();
+            });
+
+            // Saat file dipilih
+            logoUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // Validasi tipe file
+                    if (!file.type.match('image.*')) {
+                        showToast('❌ Harap pilih file gambar!');
+                        return;
+                    }
+
+                    // Validasi ukuran (max 5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        showToast('❌ Ukuran gambar maksimal 5MB!');
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(event) {
+                        logoImage.src = event.target.result;
+                        showToast('✓ Foto logo berhasil diperbarui!');
+                        
+                        // Simpan ke localStorage agar tetap ada setelah refresh
+                        try {
+                            localStorage.setItem('erutdLogo', event.target.result);
+                        } catch (e) {
+                            console.log('Gagal menyimpan ke localStorage');
+                        }
+                    };
+                    
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Muat logo dari localStorage jika ada
+            try {
+                const savedLogo = localStorage.getItem('erutdLogo');
+                if (savedLogo) {
+                    logoImage.src = savedLogo;
+                }
+            } catch (e) {
+                console.log('Gagal memuat dari localStorage');
+            }
+
+            console.log('30 proyek dengan gambar berbeda telah dimuat');
+        })();
+    </script>
+</body>
+</html>
